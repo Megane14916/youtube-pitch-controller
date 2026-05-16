@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pitch & Speed</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <h2>Pitch & Speed Controller</h2>
+
+    <div class="control-group">
+      <label>拡張機能の有効化</label>
+      <button id="toggleCaptureBtn">有効化する</button>
+      <div id="statusText">ステータス: 停止中</div>
+    </div>
+
+    <div class="control-group">
+      <label>キー (半音): <span id="keyValue">0</span></label>
+      <div class="slider-container">
+        <button id="minusKeyBtn" class="icon-btn">-</button>
+        <input type="range" id="keySlider" min="-12" max="12" step="1" value="0">
+        <button id="plusKeyBtn" class="icon-btn">+</button>
+      </div>
+      <button id="resetKeyBtn" class="reset-btn">リセット</button>
+    </div>
+
+    <div class="control-group">
+      <label>ピッチ (セント): <span id="centsValue">0</span></label>
+      <div class="slider-container">
+        <button id="minusCentsBtn" class="icon-btn">-</button>
+        <input type="range" id="centsSlider" min="-100" max="100" step="1" value="0">
+        <button id="plusCentsBtn" class="icon-btn">+</button>
+      </div>
+      <button id="resetCentsBtn" class="reset-btn">リセット</button>
+    </div>
+
+    <div class="control-group">
+      <label>速度: <span id="speedValue">1.00</span>x</label>
+      <div class="slider-container">
+        <button id="minusSpeedBtn" class="icon-btn">-</button>
+        <input type="range" id="speedSlider" min="0.25" max="3.0" step="0.05" value="1.0">
+        <button id="plusSpeedBtn" class="icon-btn">+</button>
+      </div>
+      <button id="resetSpeedBtn" class="reset-btn">リセット</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>

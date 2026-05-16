@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Pitch & Speed Controller",
+  "version": "1.0",
+  "description": "YouTubeの動画のピッチ（音高）と再生速度をリアルタイムで変更します。",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
