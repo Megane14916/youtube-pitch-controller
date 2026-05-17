@@ -1,9 +1,11 @@
 let currentSpeed = 1.0;
+let isCapturing = false;
 
 function applySpeed() {
   const video = document.querySelector('video');
-  if (video && Math.abs(video.playbackRate - currentSpeed) > 0.01) {
-    video.playbackRate = currentSpeed;
+  const targetSpeed = isCapturing ? currentSpeed : 1.0;
+  if (video && Math.abs(video.playbackRate - targetSpeed) > 0.01) {
+    video.playbackRate = targetSpeed;
   }
 }
 
@@ -14,9 +16,19 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 });
 
-chrome.storage.local.get(['speed'], (data) => {
+chrome.storage.local.get(['speed', 'isCapturing'], (data) => {
   if (data.speed !== undefined) {
     currentSpeed = data.speed;
+  }
+  if (data.isCapturing !== undefined) {
+    isCapturing = data.isCapturing;
+  }
+  applySpeed();
+});
+
+chrome.storage.onChanged.addListener((changes, namespace) => {
+  if (namespace === 'local' && changes.isCapturing !== undefined) {
+    isCapturing = changes.isCapturing.newValue;
     applySpeed();
   }
 });

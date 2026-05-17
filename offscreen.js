@@ -36,13 +36,17 @@ async function startCapture(streamId, initialKey, initialCents) {
     } catch (e) {
       console.warn("Tone.context.resume failed", e);
     }
+    
+    // レイテンシ（遅延）を最小限に抑えるために lookAhead を 0 に設定
+    Tone.context.lookAhead = 0;
+    
     await Tone.start();
     
     mediaStreamSource = Tone.context.createMediaStreamSource(stream);
     
     pitchShift = new Tone.PitchShift({
       pitch: initialKey + (initialCents / 100),
-      windowSize: 0.1,
+      windowSize: 0.04, // 0.1から0.04に減らしてラグを軽減
       delayTime: 0,
       feedback: 0
     }).toDestination();
